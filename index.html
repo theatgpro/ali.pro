@@ -3,90 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ارسال پروژه</title>
+  <title>علی | نمونه کار</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
 
     body {
       font-family: 'Vazirmatn', sans-serif;
-      background: #f0f4f8;
       margin: 0;
       padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .container {
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-      max-width: 500px;
-      width: 100%;
-    }
-
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      text-align: center;
+      background: #f8f9fa;
       color: #2c3e50;
     }
 
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      color: #34495e;
-      font-weight: bold;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
-    }
-
-    button {
-      width: 100%;
-      padding: 0.75rem;
+    header {
       background: #3498db;
       color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s ease;
+      padding: 1.5rem;
+      text-align: center;
     }
 
-    button:hover {
-      background: #2980b9;
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #2980b9;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+    }
+
+    a {
+      color: #3498db;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>فرم ارسال پروژه</h1>
-    <form action="mailto:YOUR_EMAIL@example.com" method="POST" enctype="text/plain">
-      <label for="name">نام و نام خانوادگی:</label>
-      <input type="text" id="name" name="name" required />
+  <header>
+    <h1>نمونه‌کارهای علی</h1>
+  </header>
 
-      <label for="email">ایمیل:</label>
-      <input type="email" id="email" name="email" required />
+  <section>
+    <h2>مهارت‌ها</h2>
+    <ul>
+      <li>طراحی سایت با HTML, CSS, JavaScript</li>
+      <li>React و Tailwind CSS</li>
+      <li>Excel پیشرفته و داشبوردسازی</li>
+    </ul>
+  </section>
 
-      <label for="phone">شماره تماس:</label>
-      <input type="tel" id="phone" name="phone" required />
+  <section>
+    <h2>راه‌های ارتباطی</h2>
+    <ul>
+      <li>تلگرام: <a href="https://t.me/inikotesla" target="_blank">@inikotesla</a></li>
+      <li>ایمیل: <a href="mailto:inikotesla@gmail.com">inikotesla@gmail.com</a></li>
+    </ul>
+  </section>
 
-      <label for="description">توضیحات پروژه:</label>
-      <textarea id="description" name="description" rows="5" required></textarea>
-
-      <button type="submit">ارسال</button>
-    </form>
-  </div>
+  <footer>
+    © 2025 طراحی شده توسط علی
+  </footer>
 </body>
 </html>
