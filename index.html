@@ -1,41 +1,120 @@
-<!DOCTYPE html>
-<html lang="fa">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Social Hub | جذاب و متفاوت</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-</head>
-<body>
-  <div class="background"></div>
-  <div class="particles"></div>
-  <div class="container">
-    <h1 class="title">به Social Hub خوش آمدید</h1>
-    <p class="subtitle">بهترین راه برای دسترسی سریع به شبکه‌های اجتماعی</p>
-    <div class="icons">
-      <a class="icon instagram" aria-label="Instagram"
-         href="https://www.instagram.com/malwaremamad"
-         target="_blank" rel="noopener noreferrer">
-         <span class="tooltip">Instagram</span>
-      </a>
-      <a class="icon x" aria-label="X"
-         href="https://x.com/MalwareMamad"
-         target="_blank" rel="noopener noreferrer">
-         <span class="tooltip">X</span>
-      </a>
-      <a class="icon twitter" aria-label="Twitter"
-         href="https://twitter.com/MalwareMamad"
-         target="_blank" rel="noopener noreferrer">
-         <span class="tooltip">Twitter</span>
-      </a>
-      <a class="icon github" aria-label="GitHub"
-         href="https://github.com/malwaremamad"
-         target="_blank" rel="noopener noreferrer">
-         <span class="tooltip">GitHub</span>
-      </a>
+name: "Ali Portfolio Site" type: "code/react"
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { Sun, Moon, Send } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function Portfolio() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    contact: "",
+    projectTitle: "",
+    description: "",
+  });
+  const [signalData, setSignalData] = useState({
+    title: "",
+    details: "",
+  });
+
+  const toggleDarkMode = () => setDarkMode(!darkMode);
+
+  const sendProjectRequest = async () => {
+    const body = New Project Request\n\nName: ${formData.name}\nContact: ${formData.contact}\nTitle: ${formData.projectTitle}\nDescription: ${formData.description};
+    await fetch("https://formsubmit.co/ajax/inikotesla@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.contact,
+        message: body,
+      }),
+    });
+    setFormData({ name: "", contact: "", projectTitle: "", description: "" });
+  };
+
+  const sendSignal = async () => {
+    const body = New Financial Signal\n\nTitle: ${signalData.title}\nDetails: ${signalData.details};
+    await fetch("https://formsubmit.co/ajax/inikotesla@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: "Signal",
+        email: "signal@crypto.com",
+        message: body,
+      }),
+    });
+    setSignalData({ title: "", details: "" });
+  };
+
+  return (
+    <div className={${darkMode ? "bg-black text-white" : "bg-white text-black"} min-h-screen transition-all duration-500 p-4}> 
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold">Ali | Finance & Marketing</h1>
+        <Button onClick={toggleDarkMode} className="rounded-full">
+          {darkMode ? <Sun /> : <Moon />}
+        </Button>
+      </div>
+
+      <section className="my-8">
+        <h2 className="text-2xl font-semibold mb-4">About Me</h2>
+        <p>Hi, I’m Ali — a Financial Analyst & Digital Marketer passionate about AI, coding, and web design.</p>
+      </section>
+
+      <section className="my-8">
+        <h2 className="text-2xl font-semibold mb-4">Skills</h2>
+        <ul className="list-disc list-inside">
+          <li>HTML / CSS</li>
+          <li>Python</li>
+          <li>Advanced Excel</li>
+          <li>Data Analysis</li>
+          <li>Artificial Intelligence</li>
+        </ul>
+      </section>
+
+      <section className="my-8">
+        <h2 className="text-2xl font-semibold mb-4">Contact</h2>
+        <ul>
+          <li>Telegram: @yourtelegram</li>
+          <li>Email: inikotesla@gmail.com</li>
+        </ul>
+      </section>
+
+      <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="my-8">
+        <h2 className="text-2xl font-semibold mb-4">💡 Submit Your Project Idea</h2>
+        <Card className="max-w-xl">
+          <CardContent className="space-y-4 p-4">
+            <Input placeholder="Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
+            <Input placeholder="Contact (Telegram or Email)" value={formData.contact} onChange={(e) => setFormData({ ...formData, contact: e.target.value })} />
+            <Input placeholder="Project Title" value={formData.projectTitle} onChange={(e) => setFormData({ ...formData, projectTitle: e.target.value })} />
+
+ㅤ, [8/1/2025 7:12 PM]
+<Textarea placeholder="Describe your idea..." value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} />
+            <Button onClick={sendProjectRequest} className="w-full flex items-center gap-2">Submit <Send size={16} /></Button>
+          </CardContent>
+        </Card>
+      </motion.section>
+
+      <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="my-8">
+        <h2 className="text-2xl font-semibold mb-4">📈 Financial Signals</h2>
+        <Card className="max-w-xl">
+          <CardContent className="space-y-4 p-4">
+            <Input placeholder="Signal Title (e.g., Buy ETH)" value={signalData.title} onChange={(e) => setSignalData({ ...signalData, title: e.target.value })} />
+            <Textarea placeholder="Signal Details (e.g., entry/target, reasons)" value={signalData.details} onChange={(e) => setSignalData({ ...signalData, details: e.target.value })} />
+            <Button onClick={sendSignal} className="w-full flex items-center gap-2">Post Signal <Send size={16} /></Button>
+          </CardContent>
+        </Card>
+      </motion.section>
     </div>
-  </div>
-  <script src="script.js"></script>
-</body>
-</html>
+  );
+}
