@@ -1298,40 +1298,104 @@
     </section>
     
     <!-- Contact Section -->
-    <section id="contact">
-      <div class="section-title">
-        <h2>راه‌های ارتباطی</h2>
+<section id="contact">
+  <div class="section-title">
+    <h2>راه‌های ارتباطی</h2>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info">
+      <div class="contact-icon">
+        <i class="fab fa-telegram"></i>
       </div>
-      <div class="contact-container">
-        <div class="contact-info">
-          <div class="contact-icon">
-            <i class="fab fa-telegram"></i>
-          </div>
-          <h3>تلگرام</h3>
-          <a href="https://t.me/inikotesla" target="_blank">@ialitavakoli</a>
-          <div class="liquid-indicator"></div>
-        </div>
-        
-        <div class="contact-info">
-          <div class="contact-icon">
-            <i class="fas fa-envelope"></i>
-          </div>
-          <h3>ایمیل</h3>
-          <a href="mailto:inikotesla@gmail.com">alitavakoli.pro@gmail.com</a>
-          <div class="liquid-indicator"></div>
-        </div>
-        
-        <div class="contact-info">
-          <div class="contact-icon">
-            <i class="fab fa-Discord"></i>
-          </div>
-          <h3>دیسکورد</h3>
-          <a href="@ialitk" target="_blank">@ialitk</a>
-          <div class="liquid-indicator"></div>
-        </div>
+      <h3>تلگرام</h3>
+      <a href="https://t.me/inikotesla" target="_blank">@inikotesla</a>
+      <div class="liquid-indicator"></div>
+    </div>
+    
+    <div class="contact-info">
+      <div class="contact-icon">
+        <i class="fas fa-envelope"></i>
       </div>
-    </section>
-  </main>
+      <h3>ایمیل</h3>
+      <a href="mailto:inikotesla@gmail.com">inikotesla@gmail.com</a>
+      <div class="liquid-indicator"></div>
+    </div>
+    
+    <div class="contact-info">
+      <div class="contact-icon">
+        <i class="fab fa-discord"></i>
+      </div>
+      <h3>دیسکورد</h3>
+      <a href="https://discord.com/users/ialitk" target="_blank" id="discordLink">@ialitk</a>
+      <div class="liquid-indicator"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // کپی خودکار آیدی دیسکورد با کلیک
+  document.getElementById('discordLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const discordId = 'ialitk';
+    const originalText = this.textContent;
+    
+    navigator.clipboard.writeText(discordId).then(() => {
+      // ایجاد اعلان
+      const notification = document.createElement('div');
+      notification.textContent = 'آیدی دیسکورد کپی شد!';
+      notification.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 30px;
+        z-index: 10000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        animation: fadeInOut 3s ease forwards;
+        font-weight: 500;
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // تغییر موقت متن لینک
+      this.innerHTML = '<i class="fas fa-check"></i> کپی شد!';
+      this.style.color = 'var(--secondary)';
+      
+      setTimeout(() => {
+        // بازگشت به حالت اولیه پس از 3 ثانیه
+        this.textContent = originalText;
+        this.style.color = '';
+        
+        // حذف اعلان
+        if (document.body.contains(notification)) {
+          document.body.removeChild(notification);
+        }
+        
+        // باز کردن لینک دیسکورد
+        window.open(this.href, '_blank');
+      }, 3000);
+    }).catch(err => {
+      console.error('خطا در کپی کردن آیدی:', err);
+      window.open(this.href, '_blank');
+    });
+  });
+
+  // اضافه کردن استایل انیمیشن
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
   
   <footer>
     <div class="wave-divider">
