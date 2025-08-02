@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content=" علی توکلی - تحلیلگر مالی و توسعه‌دهنده هوش مصنوعی">
+  <meta name="description" content="پورتفولیو علی توکلی - تحلیلگر مالی و توسعه‌دهنده هوش مصنوعی">
   <meta name="keywords" content="تحلیل داده, هوش مصنوعی, مدل‌سازی مالی, دیجیتال مارکتینگ">
   <meta name="author" content="علی توکلی">
   <title>علی توکلی | تحلیلگر مالی و توسعه‌دهنده هوش مصنوعی</title>
@@ -26,6 +26,7 @@
       --border-radius: 12px;
       --border: 1px solid rgba(0, 0, 0, 0.05);
       --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+      --bitcoin-gold: #F7931A;
     }
 
     .dark-mode {
@@ -116,6 +117,128 @@
     .toggle-circle i {
       font-size: 12px;
       color: var(--white);
+    }
+    
+    /* Bitcoin & Time Info Bar */
+    .info-bar {
+      background: linear-gradient(90deg, #1a2a6c, #b21f1f, #1a2a6c);
+      padding: 12px 0;
+      border-bottom: var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      backdrop-filter: blur(5px);
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .dark-mode .info-bar {
+      background: linear-gradient(90deg, #0d1b2a, #1b263b, #0d1b2a);
+    }
+    
+    .info-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .btc-widget, .datetime-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dark-mode .btc-widget, 
+    .dark-mode .datetime-widget {
+      background: rgba(30, 30, 30, 0.3);
+    }
+    
+    .btc-widget:hover, 
+    .datetime-widget:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .btc-icon {
+      color: #f7931a;
+      font-size: 1.8rem;
+      animation: pulse 2s infinite;
+    }
+    
+    .btc-info {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .btc-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .btc-price {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #ffd700;
+    }
+    
+    .btc-change {
+      font-size: 0.9rem;
+      margin-right: 5px;
+      font-weight: 600;
+    }
+    
+    .positive {
+      color: #2ecc71;
+    }
+    
+    .negative {
+      color: #e74c3c;
+    }
+    
+    .time-icon {
+      color: #3498db;
+      font-size: 1.6rem;
+    }
+    
+    .time-display {
+      font-weight: 700;
+      font-size: 1.3rem;
+      min-width: 100px;
+      text-align: center;
+      color: #fff;
+      font-family: 'Vazirmatn', monospace;
+      letter-spacing: 1px;
+    }
+    
+    .date-display {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-right: 5px;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }
+      50% { text-shadow: 0 0 15px rgba(255, 215, 0, 0.9); }
+      100% { text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }
+    }
+    
+    .btc-price {
+      animation: glow 2s infinite;
     }
     
     /* Header Styles */
@@ -930,6 +1053,23 @@
       .about-content {
         padding: 2rem;
       }
+      
+      .info-container {
+        justify-content: center;
+      }
+      
+      .btc-widget, .datetime-widget {
+        padding: 8px 15px;
+      }
+      
+      .time-display {
+        font-size: 1.1rem;
+        min-width: 85px;
+      }
+      
+      .btc-price {
+        font-size: 1rem;
+      }
     }
     
     @media (max-width: 480px) {
@@ -959,12 +1099,38 @@
       .contact-info {
         padding: 1.8rem;
       }
+      
+      .btc-widget, .datetime-widget {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
   <!-- Particles Background -->
   <div id="particles-js"></div>
+  
+  <!-- Bitcoin & Time Info Bar -->
+  <div class="info-bar">
+    <div class="container info-container">
+      <div class="btc-widget">
+        <i class="fab fa-bitcoin btc-icon"></i>
+        <div class="btc-info">
+          <div class="btc-label">قیمت بیت‌کوین</div>
+          <div class="btc-price" id="btc-price">در حال دریافت...</div>
+        </div>
+        <div class="btc-change" id="btc-change"></div>
+      </div>
+      
+      <div class="datetime-widget">
+        <i class="far fa-clock time-icon"></i>
+        <div class="date-display" id="current-date"></div>
+        <div class="time-display" id="current-time"></div>
+      </div>
+    </div>
+  </div>
   
   <!-- Theme Toggle -->
   <div class="theme-toggle" id="themeToggle">
@@ -982,7 +1148,7 @@
     <div class="container">
       <div class="nav-container">
         <a href="#" class="logo">
-          <span>علی</span>
+          <span>علی توکلی</span>
           <i class="fas fa-brain"></i>
         </a>
         <button class="hamburger" id="hamburger">
@@ -1020,7 +1186,7 @@
       </div>
       <div class="about-content">
         <p>
-          من علی توکلی، تحلیلگر داده و توسعه‌دهنده هوش مصنوعی با تخصص در مدل‌سازی مالی و دیجیتال مارکتینگ هستم. با بیش از ۵ سال تجربه در حوزه مالی، تخصص من در تبدیل داده‌های پیچیده به بینش‌های عملیاتی و راهکارهای هوشمند است.
+          من علی توکلی، تحلیلگر داده و توسعه‌دهنده هوش مصنوعی با تخصص در مدل‌سازی مالی و دیجیتال مارکتینگ هستم. با بیش از ۵ سال تجربه در صنعت فناوری اطلاعات، تخصص من در تبدیل داده‌های پیچیده به بینش‌های عملیاتی و راهکارهای هوشمند است.
         </p>
         <p>
           ترکیبی از مهارت‌های فنی در حوزه‌های هوش مصنوعی، یادگیری ماشین و تحلیل داده با دانش کسب‌وکار در زمینه‌های مالی و بازاریابی، به من این امکان را داده تا پروژه‌های پیچیده را با موفقیت به اجرا درآورم و ارزش قابل توجهی برای سازمان‌ها ایجاد کنم.
@@ -1298,104 +1464,40 @@
     </section>
     
     <!-- Contact Section -->
-<section id="contact">
-  <div class="section-title">
-    <h2>راه‌های ارتباطی</h2>
-  </div>
-  <div class="contact-container">
-    <div class="contact-info">
-      <div class="contact-icon">
-        <i class="fab fa-telegram"></i>
+    <section id="contact">
+      <div class="section-title">
+        <h2>راه‌های ارتباطی</h2>
       </div>
-      <h3>تلگرام</h3>
-      <a href="https://t.me/inikotesla" target="_blank">@ialitavakoli</a>
-      <div class="liquid-indicator"></div>
-    </div>
-    
-    <div class="contact-info">
-      <div class="contact-icon">
-        <i class="fas fa-envelope"></i>
-      </div>
-      <h3>ایمیل</h3>
-      <a href="mailto:inikotesla@gmail.com">alitavakoli.pro@gmail.com</a>
-      <div class="liquid-indicator"></div>
-    </div>
-    
-    <div class="contact-info">
-      <div class="contact-icon">
-        <i class="fab fa-discord"></i>
-      </div>
-      <h3>دیسکورد</h3>
-      <a href="https://discord.com/users/ialitk" target="_blank" id="discordLink">@ialitk</a>
-      <div class="liquid-indicator"></div>
-    </div>
-  </div>
-</section>
-
-<script>
-  // کپی خودکار آیدی دیسکورد با کلیک
-  document.getElementById('discordLink').addEventListener('click', function(e) {
-    e.preventDefault();
-    
-    const discordId = 'ialitk';
-    const originalText = this.textContent;
-    
-    navigator.clipboard.writeText(discordId).then(() => {
-      // ایجاد اعلان
-      const notification = document.createElement('div');
-      notification.textContent = 'آیدی دیسکورد کپی شد!';
-      notification.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: var(--primary);
-        color: white;
-        padding: 10px 25px;
-        border-radius: 30px;
-        z-index: 10000;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        animation: fadeInOut 3s ease forwards;
-        font-weight: 500;
-      `;
-      
-      document.body.appendChild(notification);
-      
-      // تغییر موقت متن لینک
-      this.innerHTML = '<i class="fas fa-check"></i> کپی شد!';
-      this.style.color = 'var(--secondary)';
-      
-      setTimeout(() => {
-        // بازگشت به حالت اولیه پس از 3 ثانیه
-        this.textContent = originalText;
-        this.style.color = '';
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-icon">
+            <i class="fab fa-telegram"></i>
+          </div>
+          <h3>تلگرام</h3>
+          <a href="https://t.me/inikotesla" target="_blank">@ialitavakoli</a>
+          <div class="liquid-indicator"></div>
+        </div>
         
-        // حذف اعلان
-        if (document.body.contains(notification)) {
-          document.body.removeChild(notification);
-        }
+        <div class="contact-info">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>ایمیل</h3>
+          <a href="mailto:inikotesla@gmail.com">inikotesla@gmail.com</a>
+          <div class="liquid-indicator"></div>
+        </div>
         
-        // باز کردن لینک دیسکورد
-        window.open(this.href, '_blank');
-      }, 3000);
-    }).catch(err => {
-      console.error('خطا در کپی کردن آیدی:', err);
-      window.open(this.href, '_blank');
-    });
-  });
-
-  // اضافه کردن استایل انیمیشن
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
-      15% { opacity: 1; transform: translateX(-50%) translateY(0); }
-      85% { opacity: 1; transform: translateX(-50%) translateY(0); }
-      100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
-    }
-  `;
-  document.head.appendChild(style);
-</script>
+        <div class="contact-info">
+          <div class="contact-icon">
+            <i class="fab fa-discord"></i>
+          </div>
+          <h3>دیسکورد</h3>
+          <a href="https://discord.com/users/ialitk" target="_blank" id="discordLink">@ialitk</a>
+          <div class="liquid-indicator"></div>
+        </div>
+      </div>
+    </section>
+  </main>
   
   <footer>
     <div class="wave-divider">
@@ -1428,6 +1530,53 @@
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   
   <script>
+    // تابع برای به‌روزرسانی زمان و تاریخ
+    function updateDateTime() {
+      const now = new Date();
+      
+      // تنظیمات تاریخ برای فارسی
+      const dateOptions = { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        calendar: 'persian',
+        numberingSystem: 'latn'
+      };
+      
+      const dateString = now.toLocaleDateString('fa-IR', dateOptions);
+      const timeString = now.toLocaleTimeString('fa-IR');
+      
+      document.getElementById('current-date').textContent = dateString;
+      document.getElementById('current-time').textContent = timeString;
+    }
+    
+    // تابع برای دریافت قیمت بیت‌کوین
+    async function fetchBitcoinPrice() {
+      try {
+        const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+        const data = await response.json();
+        
+        const price = data.bitcoin.usd;
+        const change = data.bitcoin.usd_24h_change.toFixed(2);
+        
+        document.getElementById('btc-price').textContent = `$${price.toLocaleString('en-US')}`;
+        
+        const changeElement = document.getElementById('btc-change');
+        
+        if (change > 0) {
+          changeElement.className = 'btc-change positive';
+          changeElement.innerHTML = `<i class="fas fa-arrow-up"></i> ${change}%`;
+        } else {
+          changeElement.className = 'btc-change negative';
+          changeElement.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(change)}%`;
+        }
+      } catch (error) {
+        console.error('خطا در دریافت قیمت بیت‌کوین:', error);
+        document.getElementById('btc-price').textContent = 'خطا در دریافت قیمت';
+        document.getElementById('btc-change').textContent = '';
+      }
+    }
+    
     // Theme Toggle Functionality
     const themeToggle = document.getElementById('themeToggle');
     const htmlElement = document.documentElement;
@@ -1518,6 +1667,69 @@
       hamburger.innerHTML = navMenu.classList.contains('active') ? 
         '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
     });
+    
+    // کپی خودکار آیدی دیسکورد با کلیک
+    document.getElementById('discordLink').addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const discordId = 'ialitk';
+      const originalText = this.textContent;
+      
+      navigator.clipboard.writeText(discordId).then(() => {
+        // ایجاد اعلان
+        const notification = document.createElement('div');
+        notification.textContent = 'آیدی دیسکورد کپی شد!';
+        notification.style.cssText = `
+          position: fixed;
+          bottom: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: var(--primary);
+          color: white;
+          padding: 10px 25px;
+          border-radius: 30px;
+          z-index: 10000;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+          animation: fadeInOut 3s ease forwards;
+          font-weight: 500;
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // تغییر موقت متن لینک
+        this.innerHTML = '<i class="fas fa-check"></i> کپی شد!';
+        this.style.color = 'var(--secondary)';
+        
+        setTimeout(() => {
+          // بازگشت به حالت اولیه پس از 3 ثانیه
+          this.textContent = originalText;
+          this.style.color = '';
+          
+          // حذف اعلان
+          if (document.body.contains(notification)) {
+            document.body.removeChild(notification);
+          }
+          
+          // باز کردن لینک دیسکورد
+          window.open(this.href, '_blank');
+        }, 3000);
+      }).catch(err => {
+        console.error('خطا در کپی کردن آیدی:', err);
+        window.open(this.href, '_blank');
+      });
+    });
+
+    // اضافه کردن استایل انیمیشن
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInOut {
+        0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+      }
+    `;
+    document.head.appendChild(style);
     
     // Initialize Particles.js with tech-themed configuration
     particlesJS('particles-js', {
@@ -1634,6 +1846,16 @@
         heroTitle.style.animation = 'float 4s ease-in-out infinite';
       }, 10);
     }, 4000);
+    
+    // فراخوانی اولیه توابع
+    updateDateTime();
+    fetchBitcoinPrice();
+    
+    // به‌روزرسانی زمان هر ثانیه
+    setInterval(updateDateTime, 1000);
+    
+    // به‌روزرسانی قیمت هر 2 دقیقه
+    setInterval(fetchBitcoinPrice, 120000);
   </script>
 </body>
 </html>
