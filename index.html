@@ -27,6 +27,8 @@
       --border: 1px solid rgba(0, 0, 0, 0.05);
       --gradient: linear-gradient(135deg, var(--primary), var(--accent));
       --bitcoin-gold: #F7931A;
+      --ethereum-purple: #8A92B2;
+      --tether-green: #26A17B;
     }
 
     .dark-mode {
@@ -119,7 +121,7 @@
       color: var(--white);
     }
     
-    /* Bitcoin & Time Info Bar */
+    /* Crypto Price Bar */
     .info-bar {
       background: linear-gradient(90deg, #1a2a6c, #b21f1f, #1a2a6c);
       padding: 12px 0;
@@ -137,18 +139,16 @@
     }
     
     .info-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 15px;
     }
     
-    .btc-widget, .datetime-widget {
+    .crypto-widget {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 20px;
+      padding: 12px 15px;
       border-radius: 30px;
       background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(10px);
@@ -156,44 +156,80 @@
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
     
-    .dark-mode .btc-widget, 
-    .dark-mode .datetime-widget {
+    .dark-mode .crypto-widget {
       background: rgba(30, 30, 30, 0.3);
     }
     
-    .btc-widget:hover, 
-    .datetime-widget:hover {
+    .crypto-widget:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       background: rgba(255, 255, 255, 0.25);
     }
     
-    .btc-icon {
-      color: #f7931a;
+    .crypto-icon {
       font-size: 1.8rem;
       animation: pulse 2s infinite;
     }
     
-    .btc-info {
-      display: flex;
-      flex-direction: column;
+    .btc-icon {
+      color: #f7931a;
     }
     
-    .btc-label {
+    .eth-icon {
+      color: #8A92B2;
+    }
+    
+    .usdt-icon {
+      color: #26A17B;
+    }
+    
+    .time-icon {
+      color: #3498db;
+      font-size: 1.6rem;
+    }
+    
+    .crypto-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    
+    .crypto-label {
       font-size: 0.9rem;
       color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+    
+    .crypto-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
     }
     
     .btc-price {
-      font-weight: 700;
-      font-size: 1.2rem;
       color: #ffd700;
     }
     
-    .btc-change {
-      font-size: 0.9rem;
+    .eth-price {
+      color: #a6b1e1;
+    }
+    
+    .usdt-price {
+      color: #5cd2b0;
+    }
+    
+    .crypto-change {
+      font-size: 0.85rem;
       margin-right: 5px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.2);
+      min-width: 60px;
+      justify-content: center;
     }
     
     .positive {
@@ -204,14 +240,31 @@
       color: #e74c3c;
     }
     
-    .time-icon {
-      color: #3498db;
-      font-size: 1.6rem;
+    .datetime-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dark-mode .datetime-widget {
+      background: rgba(30, 30, 30, 0.3);
+    }
+    
+    .datetime-widget:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: rgba(255, 255, 255, 0.25);
     }
     
     .time-display {
       font-weight: 700;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       min-width: 100px;
       text-align: center;
       color: #fff;
@@ -220,14 +273,14 @@
     }
     
     .date-display {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: rgba(255, 255, 255, 0.9);
       margin-right: 5px;
     }
     
     @keyframes pulse {
       0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
+      50% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
     
@@ -235,10 +288,6 @@
       0% { text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }
       50% { text-shadow: 0 0 15px rgba(255, 215, 0, 0.9); }
       100% { text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); }
-    }
-    
-    .btc-price {
-      animation: glow 2s infinite;
     }
     
     /* Header Styles */
@@ -990,10 +1039,37 @@
       fill: var(--card-bg);
     }
     
+    /* Crypto Loading Animation */
+    .crypto-loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
     /* Responsive Design */
+    @media (max-width: 1200px) {
+      .info-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+    }
+    
     @media (max-width: 992px) {
       .hero h1 {
         font-size: 3rem;
+      }
+      
+      .info-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       }
     }
     
@@ -1055,11 +1131,13 @@
       }
       
       .info-container {
-        justify-content: center;
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
       
-      .btc-widget, .datetime-widget {
-        padding: 8px 15px;
+      .crypto-widget, .datetime-widget {
+        width: 100%;
+        max-width: 100%;
       }
       
       .time-display {
@@ -1067,7 +1145,7 @@
         min-width: 85px;
       }
       
-      .btc-price {
+      .crypto-price {
         font-size: 1rem;
       }
     }
@@ -1100,10 +1178,28 @@
         padding: 1.8rem;
       }
       
-      .btc-widget, .datetime-widget {
-        width: 100%;
-        max-width: 280px;
-        justify-content: center;
+      .crypto-widget, .datetime-widget {
+        padding: 10px;
+      }
+      
+      .crypto-icon, .time-icon {
+        font-size: 1.5rem;
+      }
+      
+      .crypto-label {
+        font-size: 0.8rem;
+      }
+      
+      .crypto-price {
+        font-size: 0.95rem;
+      }
+      
+      .date-display {
+        font-size: 0.85rem;
+      }
+      
+      .time-display {
+        font-size: 1rem;
       }
     }
   </style>
@@ -1115,13 +1211,31 @@
   <!-- Bitcoin & Time Info Bar -->
   <div class="info-bar">
     <div class="container info-container">
-      <div class="btc-widget">
-        <i class="fab fa-bitcoin btc-icon"></i>
-        <div class="btc-info">
-          <div class="btc-label">قیمت بیت‌کوین</div>
-          <div class="btc-price" id="btc-price">در حال دریافت...</div>
+      <div class="crypto-widget">
+        <i class="fab fa-bitcoin crypto-icon btc-icon"></i>
+        <div class="crypto-info">
+          <div class="crypto-label">قیمت بیت‌کوین</div>
+          <div class="crypto-price btc-price" id="btc-price">در حال دریافت...</div>
+          <div class="crypto-change" id="btc-change"></div>
         </div>
-        <div class="btc-change" id="btc-change"></div>
+      </div>
+      
+      <div class="crypto-widget">
+        <i class="fab fa-ethereum crypto-icon eth-icon"></i>
+        <div class="crypto-info">
+          <div class="crypto-label">قیمت اتریوم</div>
+          <div class="crypto-price eth-price" id="eth-price">در حال دریافت...</div>
+          <div class="crypto-change" id="eth-change"></div>
+        </div>
+      </div>
+      
+      <div class="crypto-widget">
+        <i class="fas fa-dollar-sign crypto-icon usdt-icon"></i>
+        <div class="crypto-info">
+          <div class="crypto-label">نرخ تتر به ریال</div>
+          <div class="crypto-price usdt-price" id="usdt-price">در حال دریافت...</div>
+          <div class="crypto-change" id="usdt-change"></div>
+        </div>
       </div>
       
       <div class="datetime-widget">
@@ -1550,30 +1664,95 @@
       document.getElementById('current-time').textContent = timeString;
     }
     
-    // تابع برای دریافت قیمت بیت‌کوین
-    async function fetchBitcoinPrice() {
+    // تابع برای دریافت نرخ واقعی تتر به ریال
+    async function fetchRealUSDTPrice() {
       try {
-        const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
+        // استفاده از API معتبر برای دریافت نرخ تتر
+        const response = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT');
         const data = await response.json();
         
-        const price = data.bitcoin.usd;
-        const change = data.bitcoin.usd_24h_change.toFixed(2);
+        // محاسبه میانگین بهترین قیمت خرید و فروش
+        const bestBid = parseFloat(data.bids[0][0]); // بهترین قیمت خرید
+        const bestAsk = parseFloat(data.asks[0][0]); // بهترین قیمت فروش
+        const usdtPrice = Math.round((bestBid + bestAsk) / 2 * 10); // میانگین قیمت (تبدیل از تومان به ریال)
         
-        document.getElementById('btc-price').textContent = `$${price.toLocaleString('en-US')}`;
+        // دریافت تغییرات 24 ساعته از API
+        const statsResponse = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT/stats');
+        const statsData = await statsResponse.json();
+        const changePercent = statsData.stats.priceChangePercent;
         
-        const changeElement = document.getElementById('btc-change');
+        return {
+          price: usdtPrice,
+          change: parseFloat(changePercent).toFixed(2)
+        };
         
-        if (change > 0) {
-          changeElement.className = 'btc-change positive';
-          changeElement.innerHTML = `<i class="fas fa-arrow-up"></i> ${change}%`;
-        } else {
-          changeElement.className = 'btc-change negative';
-          changeElement.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(change)}%`;
-        }
       } catch (error) {
-        console.error('خطا در دریافت قیمت بیت‌کوین:', error);
-        document.getElementById('btc-price').textContent = 'خطا در دریافت قیمت';
-        document.getElementById('btc-change').textContent = '';
+        console.error('خطا در دریافت قیمت تتر:', error);
+        return {
+          price: null,
+          change: null
+        };
+      }
+    }
+
+    // تابع برای به‌روزرسانی قیمت تتر
+    async function updateUSDTPrice() {
+      const usdtData = await fetchRealUSDTPrice();
+      
+      if (usdtData.price !== null) {
+        document.getElementById('usdt-price').textContent = `${usdtData.price.toLocaleString('fa-IR')} ریال`;
+        
+        const usdtChangeElement = document.getElementById('usdt-change');
+        if (usdtData.change !== null) {
+          usdtChangeElement.innerHTML = usdtData.change > 0 ? 
+            `<span class="positive"><i class="fas fa-arrow-up"></i> ${usdtData.change}%</span>` : 
+            `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(usdtData.change)}%</span>`;
+        } else {
+          usdtChangeElement.innerHTML = '';
+        }
+      } else {
+        document.getElementById('usdt-price').textContent = 'خطا در دریافت';
+        document.getElementById('usdt-change').innerHTML = '';
+      }
+    }
+
+    // تابع اصلی برای دریافت قیمت ارزها
+    async function fetchCryptoPrices() {
+      try {
+        // دریافت قیمت بیت‌کوین و اتریوم
+        const cryptoResponse = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
+        const cryptoData = await cryptoResponse.json();
+        
+        // بیت‌کوین
+        const btcPrice = cryptoData.bitcoin.usd;
+        const btcChange = cryptoData.bitcoin.usd_24h_change.toFixed(2);
+        
+        document.getElementById('btc-price').textContent = `$${btcPrice.toLocaleString('en-US')}`;
+        
+        const btcChangeElement = document.getElementById('btc-change');
+        btcChangeElement.innerHTML = btcChange > 0 ? 
+          `<span class="positive"><i class="fas fa-arrow-up"></i> ${btcChange}%</span>` : 
+          `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(btcChange)}%</span>`;
+        
+        // اتریوم
+        const ethPrice = cryptoData.ethereum.usd;
+        const ethChange = cryptoData.ethereum.usd_24h_change.toFixed(2);
+        
+        document.getElementById('eth-price').textContent = `$${ethPrice.toLocaleString('en-US')}`;
+        
+        const ethChangeElement = document.getElementById('eth-change');
+        ethChangeElement.innerHTML = ethChange > 0 ? 
+          `<span class="positive"><i class="fas fa-arrow-up"></i> ${ethChange}%</span>` : 
+          `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(ethChange)}%</span>`;
+        
+        // دریافت نرخ واقعی تتر به ریال
+        await updateUSDTPrice();
+        
+      } catch (error) {
+        console.error('خطا در دریافت قیمت‌ها:', error);
+        document.getElementById('btc-price').textContent = 'خطا در دریافت';
+        document.getElementById('eth-price').textContent = 'خطا در دریافت';
+        document.getElementById('usdt-price').textContent = 'خطا در دریافت';
       }
     }
     
@@ -1849,13 +2028,13 @@
     
     // فراخوانی اولیه توابع
     updateDateTime();
-    fetchBitcoinPrice();
+    fetchCryptoPrices();
     
     // به‌روزرسانی زمان هر ثانیه
     setInterval(updateDateTime, 1000);
     
     // به‌روزرسانی قیمت هر 2 دقیقه
-    setInterval(fetchBitcoinPrice, 120000);
+    setInterval(fetchCryptoPrices, 120000);
   </script>
 </body>
 </html>
