@@ -28,7 +28,6 @@
       --gradient: linear-gradient(135deg, var(--primary), var(--accent));
       --bitcoin-gold: #F7931A;
       --ethereum-purple: #8A92B2;
-      --tether-green: #26A17B;
     }
 
     .dark-mode {
@@ -179,10 +178,6 @@
       color: #8A92B2;
     }
     
-    .usdt-icon {
-      color: #26A17B;
-    }
-    
     .time-icon {
       color: #3498db;
       font-size: 1.6rem;
@@ -213,10 +208,6 @@
     
     .eth-price {
       color: #a6b1e1;
-    }
-    
-    .usdt-price {
-      color: #5cd2b0;
     }
     
     .crypto-change {
@@ -426,7 +417,7 @@
     }
     
     .hero .tagline::before {
-      content: '';
+      content: "";
       position: absolute;
       top: 0;
       left: 0;
@@ -547,8 +538,15 @@
       border-radius: var(--border-radius);
       box-shadow: var(--shadow);
       padding: 2.5rem;
-      border: var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       transition: var(--transition);
+      border: var(--border);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
     }
     
     .skill-category:hover {
@@ -905,59 +903,58 @@
       position: relative;
     }
     
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 2rem;
+    .quote-container {
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      padding: 0 20px;
+      position: relative;
     }
     
-    .social-link {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: rgba(52, 152, 219, 0.1);
+    #inspirational-quote {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--primary);
+      text-align: center;
+      transition: all 0.8s ease;
+      min-height: 80px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: var(--transition);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      background: rgba(52, 152, 219, 0.05);
       position: relative;
       overflow: hidden;
       z-index: 1;
     }
     
-    .social-link::before {
+    #inspirational-quote::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 0;
+      right: 0;
       width: 100%;
       height: 100%;
       background: var(--gradient);
-      border-radius: 50%;
-      transform: scale(0);
-      transition: transform 0.4s ease;
+      opacity: 0.05;
       z-index: -1;
+      transition: opacity 0.5s ease;
     }
     
-    .social-link:hover {
-      background: var(--gradient);
-      transform: translateY(-5px);
+    .dark-mode #inspirational-quote {
+      background: rgba(52, 152, 219, 0.05);
     }
     
-    .social-link:hover::before {
-      transform: scale(1);
+    #inspirational-quote:hover::before {
+      opacity: 0.1;
     }
     
-    .social-link i {
-      font-size: 1.3rem;
-      color: var(--primary);
-      transition: var(--transition);
-    }
-    
-    .social-link:hover i {
-      color: var(--white);
-      transform: rotate(10deg);
+    .quote-author {
+      display: block;
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--gray);
+      font-style: normal;
     }
     
     .copyright {
@@ -1015,6 +1012,13 @@
       0% { transform: scale(1); }
       50% { transform: scale(1.05); }
       100% { transform: scale(1); }
+    }
+    
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(20px); }
+      20% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-20px); }
     }
     
     /* Wave Divider */
@@ -1201,6 +1205,11 @@
       .time-display {
         font-size: 1rem;
       }
+      
+      #inspirational-quote {
+        font-size: 1.1rem;
+        padding: 15px;
+      }
     }
   </style>
 </head>
@@ -1226,15 +1235,6 @@
           <div class="crypto-label">قیمت اتریوم</div>
           <div class="crypto-price eth-price" id="eth-price">در حال دریافت...</div>
           <div class="crypto-change" id="eth-change"></div>
-        </div>
-      </div>
-      
-      <div class="crypto-widget">
-        <i class="fas fa-dollar-sign crypto-icon usdt-icon"></i>
-        <div class="crypto-info">
-          <div class="crypto-label">نرخ تتر به تومان</div>
-          <div class="crypto-price usdt-price" id="usdt-price">در حال دریافت...</div>
-          <div class="crypto-change" id="usdt-change"></div>
         </div>
       </div>
       
@@ -1620,19 +1620,10 @@
       </svg>
     </div>
     <div class="container">
-      <div class="social-links">
-        <a href="#" class="social-link">
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="#" class="social-link">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="#" class="social-link">
-          <i class="fab fa-twitter"></i>
-        </a>
-        <a href="#" class="social-link">
-          <i class="fab fa-instagram"></i>
-        </a>
+      <div class="quote-container">
+        <div id="inspirational-quote">
+          <!-- جملات انگیزشی در اینجا نمایش داده می‌شوند -->
+        </div>
       </div>
       <div class="copyright">
         © 2025 تمامی حقوق محفوظ است | طراحی و توسعه توسط علی توکلی
@@ -1664,82 +1655,7 @@
       document.getElementById('current-time').textContent = timeString;
     }
     
-    // تابع برای دریافت نرخ واقعی تتر به تومان با استفاده از منابع متعدد
-    async function fetchRealUSDTPrice() {
-      try {
-        // منبع اول: رمزینکس (API مستقیم با CORS)
-        const ramzinexResponse = await fetch('https://publicapi.ramzinex.com/exchange/api/v1.0/exchange/products/52');
-        const ramzinexData = await ramzinexResponse.json();
-        
-        if (ramzinexData && ramzinexData.data && ramzinexData.data.length > 0) {
-          const buyPrice = parseFloat(ramzinexData.data[0].buy_price);
-          const sellPrice = parseFloat(ramzinexData.data[0].sell_price);
-          const usdtPrice = Math.round((buyPrice + sellPrice) / 2);
-          
-          // تغییرات برای ramzinex در دسترس نیست
-          return {
-            price: usdtPrice,
-            change: null
-          };
-        }
-      } catch (error) {
-        console.error('خطا در دریافت قیمت تتر از رمزینکس:', error);
-      }
-      
-      try {
-        // منبع دوم: نوبیتکس با استفاده از CORS proxy
-        const proxyUrl = 'https://api.allorigins.win/raw?url=';
-        const nobitexUrl = encodeURIComponent('https://api.nobitex.ir/v2/orderbook/USDTIRT');
-        const response = await fetch(proxyUrl + nobitexUrl);
-        const data = await response.json();
-        
-        // محاسبه میانگین بهترین قیمت خرید و فروش
-        const bestBid = parseFloat(data.bids[0][0]); // بهترین قیمت خرید
-        const bestAsk = parseFloat(data.asks[0][0]); // بهترین قیمت فروش
-        const usdtPrice = Math.round((bestBid + bestAsk) / 2); // میانگین قیمت
-        
-        // دریافت تغییرات 24 ساعته از API
-        const statsUrl = encodeURIComponent('https://api.nobitex.ir/v2/orderbook/USDTIRT/stats');
-        const statsResponse = await fetch(proxyUrl + statsUrl);
-        const statsData = await statsResponse.json();
-        const changePercent = statsData.stats.priceChangePercent;
-        
-        return {
-          price: usdtPrice,
-          change: parseFloat(changePercent).toFixed(2)
-        };
-        
-      } catch (error) {
-        console.error('خطا در دریافت قیمت تتر از نوبیتکس:', error);
-        return {
-          price: null,
-          change: null
-        };
-      }
-    }
-
-    // تابع برای به‌روزرسانی قیمت تتر
-    async function updateUSDTPrice() {
-      const usdtData = await fetchRealUSDTPrice();
-      
-      if (usdtData.price !== null) {
-        document.getElementById('usdt-price').textContent = `${usdtData.price.toLocaleString('fa-IR')} تومان`;
-        
-        const usdtChangeElement = document.getElementById('usdt-change');
-        if (usdtData.change !== null) {
-          usdtChangeElement.innerHTML = usdtData.change > 0 ? 
-            `<span class="positive"><i class="fas fa-arrow-up"></i> ${usdtData.change}%</span>` : 
-            `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(usdtData.change)}%</span>`;
-        } else {
-          usdtChangeElement.innerHTML = '';
-        }
-      } else {
-        document.getElementById('usdt-price').textContent = 'خطا در دریافت';
-        document.getElementById('usdt-change').innerHTML = '';
-      }
-    }
-
-    // تابع اصلی برای دریافت قیمت ارزها
+    // تابع برای دریافت قیمت ارزها
     async function fetchCryptoPrices() {
       try {
         // دریافت قیمت بیت‌کوین و اتریوم
@@ -1768,14 +1684,10 @@
           `<span class="positive"><i class="fas fa-arrow-up"></i> ${ethChange}%</span>` : 
           `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(ethChange)}%</span>`;
         
-        // دریافت نرخ واقعی تتر به تومان
-        await updateUSDTPrice();
-        
       } catch (error) {
         console.error('خطا در دریافت قیمت‌ها:', error);
         document.getElementById('btc-price').textContent = 'خطا در دریافت';
         document.getElementById('eth-price').textContent = 'خطا در دریافت';
-        document.getElementById('usdt-price').textContent = 'خطا در دریافت';
       }
     }
     
@@ -1921,17 +1833,36 @@
       });
     });
 
-    // اضافه کردن استایل انیمیشن
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes fadeInOut {
-        0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
-        15% { opacity: 1; transform: translateX(-50%) translateY(0); }
-        85% { opacity: 1; transform: translateX(-50%) translateY(0); }
-        100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
-      }
-    `;
-    document.head.appendChild(style);
+    // جملات انگیزشی و حکیمانه
+    const quotes = [
+      "دانش بهتر از مال است، زیرا مال را باید نگهداری کرد ولی دانش نگهبان توست. <span class='quote-author'>- امام علی (ع)</span>",
+      "صبر، کلید رهایی است. <span class='quote-author'>- امام علی (ع)</span>",
+      "ارزش هر شخصی به همت اوست. <span class='quote-author'>- امام علی (ع)</span>",
+      "خردمند کسی است که به گفتارش عمل کند. <span class='quote-author'>- امام علی (ع)</span>",
+      "کسی که عقل ندارد، ادب ندارد. <span class='quote-author'>- امام علی (ع)</span>",
+      "در هر سختی، آسانی است. <span class='quote-author'>- امام علی (ع)</span>",
+      "سکوت دری از درهای حکمت است. <span class='quote-author'>- امام علی (ع)</span>",
+      "بهترین دوست کسی است که تو را به راه راست هدایت کند. <span class='quote-author'>- امام علی (ع)</span>",
+      "علم گنجی است که کلیدش پرسش است. <span class='quote-author'>- امام علی (ع)</span>",
+      "کسی که به عیب دیگران توجه کند، از عیوب خود غافل می‌ماند. <span class='quote-author'>- امام علی (ع)</span>",
+      "اگر از شکست می‌ترسی، هرگز پیروز نخواهی شد. <span class='quote-author'>- ناشناس</span>",
+      "موفقیت مسیری است، نه مقصد. <span class='quote-author'>- بنجامین فرانکلین</span>",
+      "آنچه امروز انجام می‌دهی، آینده تو را می‌سازد. <span class='quote-author'>- رابرت کیوساکی</span>"
+    ];
+
+    // نمایش جملات انگیزشی
+    function showInspirationalQuote() {
+      const quoteElement = document.getElementById('inspirational-quote');
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      
+      // افکت محو شدن
+      quoteElement.style.opacity = 0;
+      
+      setTimeout(() => {
+        quoteElement.innerHTML = quotes[randomIndex];
+        quoteElement.style.opacity = 1;
+      }, 500);
+    }
     
     // Initialize Particles.js with tech-themed configuration
     particlesJS('particles-js', {
@@ -2052,12 +1983,16 @@
     // فراخوانی اولیه توابع
     updateDateTime();
     fetchCryptoPrices();
+    showInspirationalQuote(); // نمایش اولین جمله انگیزشی
     
     // به‌روزرسانی زمان هر ثانیه
     setInterval(updateDateTime, 1000);
     
     // به‌روزرسانی قیمت هر 2 دقیقه
     setInterval(fetchCryptoPrices, 120000);
+    
+    // تغییر جملات انگیزشی هر 10 ثانیه
+    setInterval(showInspirationalQuote, 10000);
   </script>
 </body>
 </html>
