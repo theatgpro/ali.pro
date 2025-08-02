@@ -124,6 +124,7 @@
       overflow: hidden;
       border-bottom: var(--border);
       box-shadow: var(--shadow);
+      z-index: 100;
     }
     
     .nav-container {
@@ -154,6 +155,7 @@
     
     nav ul li {
       margin-left: 25px;
+      position: relative;
     }
     
     nav ul li a {
@@ -165,35 +167,34 @@
       border-radius: 30px;
       transition: var(--transition);
       position: relative;
+      overflow: hidden;
+      z-index: 1;
     }
     
+    /* Liquid Navigation Indicator */
     nav ul li a::after {
       content: '';
       position: absolute;
       bottom: 0;
-      left: 50%;
-      width: 0;
-      height: 2px;
-      background: var(--primary);
-      transition: var(--transition);
-      transform: translateX(-50%);
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 30px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+      z-index: -1;
+      opacity: 0.8;
     }
     
     nav ul li a:hover::after,
     nav ul li a.active::after {
-      width: 80%;
+      transform: translateY(0);
     }
     
-    .dark-mode nav ul li a {
-      color: var(--dark);
-    }
-    
-    nav ul li a:hover {
-      color: var(--primary);
-    }
-    
+    nav ul li a:hover,
     nav ul li a.active {
-      color: var(--primary);
+      color: var(--white);
     }
     
     .hamburger {
@@ -222,6 +223,7 @@
       color: var(--primary);
       line-height: 1.2;
       text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      animation: float 4s ease-in-out infinite;
     }
     
     .hero p {
@@ -243,11 +245,31 @@
       font-size: 1.2rem;
       box-shadow: 0 5px 15px rgba(0,0,0,0.1);
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .hero .tagline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary-dark), var(--accent));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
     }
     
     .hero .tagline:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .hero .tagline:hover::before {
+      opacity: 1;
     }
     
     /* Main Content Styles */
@@ -433,6 +455,7 @@
       opacity: 0;
       transform: translateY(30px);
       animation: fadeIn 0.8s ease forwards;
+      position: relative;
     }
     
     .project-card:nth-child(1) {
@@ -445,6 +468,18 @@
     
     .project-card:nth-child(3) {
       animation-delay: 0.6s;
+    }
+    
+    .project-card:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+    
+    .project-card:nth-child(5) {
+      animation-delay: 1.0s;
+    }
+    
+    .project-card:nth-child(6) {
+      animation-delay: 1.2s;
     }
     
     .project-card:hover {
@@ -471,7 +506,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(to bottom, transparent 60%, var(--dark) 100%);
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7) 100%);
     }
     
     .project-1 .project-image {
@@ -486,6 +521,18 @@
       background: linear-gradient(rgba(0, 0, 0, 0.2), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');
     }
     
+    .project-4 .project-image {
+      background: linear-gradient(rgba(0, 0, 0, 0.2), url('https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');
+    }
+    
+    .project-5 .project-image {
+      background: linear-gradient(rgba(0, 0, 0, 0.2), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');
+    }
+    
+    .project-6 .project-image {
+      background: linear-gradient(rgba(0, 0, 0, 0.2), url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');
+    }
+    
     .project-info {
       padding: 1.8rem;
     }
@@ -494,6 +541,18 @@
       font-size: 1.5rem;
       color: var(--primary);
       margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .project-info h3::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      right: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--secondary);
+      border-radius: 2px;
     }
     
     .project-info p {
@@ -516,6 +575,13 @@
       border-radius: 30px;
       font-size: 0.85rem;
       font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .project-tag:hover {
+      background: var(--gradient);
+      color: var(--white);
+      transform: translateY(-3px);
     }
     
     /* Contact Section */
@@ -538,6 +604,27 @@
       text-align: center;
       transition: var(--transition);
       border: var(--border);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .contact-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 0.6s ease;
+      z-index: -1;
+      opacity: 0.1;
+    }
+    
+    .contact-info:hover::before {
+      clip-path: circle(70% at 50% 50%);
     }
     
     .contact-info:hover {
@@ -555,21 +642,52 @@
       justify-content: center;
       margin-bottom: 1.5rem;
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .contact-icon::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 50%;
+      z-index: -1;
     }
     
     .contact-info:hover .contact-icon {
       transform: rotate(10deg) scale(1.1);
     }
     
+    .contact-info:hover .contact-icon::after {
+      opacity: 1;
+    }
+    
     .contact-icon i {
       font-size: 2.2rem;
       color: var(--white);
+      transition: var(--transition);
+    }
+    
+    .contact-info:hover .contact-icon i {
+      transform: scale(1.2);
     }
     
     .contact-info h3 {
       font-size: 1.4rem;
       margin-bottom: 1.2rem;
       color: var(--primary);
+      transition: var(--transition);
+    }
+    
+    .contact-info:hover h3 {
+      color: var(--accent);
     }
     
     .contact-info p, .contact-info a {
@@ -581,6 +699,25 @@
     
     .contact-info a:hover {
       color: var(--primary);
+      text-decoration: underline;
+    }
+    
+    /* Liquid Navigation Indicator */
+    .liquid-indicator {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: var(--border-radius);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .contact-info:hover .liquid-indicator {
+      opacity: 0.1;
     }
     
     /* Footer */
@@ -609,11 +746,32 @@
       align-items: center;
       justify-content: center;
       transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .social-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.4s ease;
+      z-index: -1;
     }
     
     .social-link:hover {
       background: var(--gradient);
       transform: translateY(-5px);
+    }
+    
+    .social-link:hover::before {
+      transform: scale(1);
     }
     
     .social-link i {
@@ -624,6 +782,7 @@
     
     .social-link:hover i {
       color: var(--white);
+      transform: rotate(10deg);
     }
     
     .copyright {
@@ -662,12 +821,25 @@
     
     .back-to-top:hover {
       transform: translateY(-5px);
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
     }
     
     /* Animations */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
     }
     
     /* Wave Divider */
@@ -830,7 +1002,7 @@
     <!-- Hero Section -->
     <section id="hero">
       <div class="hero">
-        <h1>علی محمدی</h1>
+        <h1>علی توکلی</h1>
         <p>تحلیلگر داده و توسعه‌دهنده هوش مصنوعی | متخصص در دیجیتال مارکتینگ و مدل‌سازی مالی</p>
         <div class="tagline">
           تبدیل داده‌ها به تصمیمات هوشمند
@@ -845,7 +1017,7 @@
       </div>
       <div class="about-content">
         <p>
-          من علی محمدی، تحلیلگر داده و توسعه‌دهنده هوش مصنوعی با تخصص در مدل‌سازی مالی و دیجیتال مارکتینگ هستم. با بیش از ۵ سال تجربه در صنعت فناوری اطلاعات، تخصص من در تبدیل داده‌های پیچیده به بینش‌های عملیاتی و راهکارهای هوشمند است.
+          من علی توکلی، تحلیلگر داده و توسعه‌دهنده هوش مصنوعی با تخصص در مدل‌سازی مالی و دیجیتال مارکتینگ هستم. با بیش از ۵ سال تجربه در صنعت فناوری اطلاعات، تخصص من در تبدیل داده‌های پیچیده به بینش‌های عملیاتی و راهکارهای هوشمند است.
         </p>
         <p>
           ترکیبی از مهارت‌های فنی در حوزه‌های هوش مصنوعی، یادگیری ماشین و تحلیل داده با دانش کسب‌وکار در زمینه‌های مالی و بازاریابی، به من این امکان را داده تا پروژه‌های پیچیده را با موفقیت به اجرا درآورم و ارزش قابل توجهی برای سازمان‌ها ایجاد کنم.
@@ -1080,6 +1252,45 @@
             </div>
           </div>
         </div>
+        
+        <div class="project-card project-4">
+          <div class="project-image"></div>
+          <div class="project-info">
+            <h3>پیش‌بینی رفتار مشتریان</h3>
+            <p>سیستم یادگیری ماشین برای پیش‌بینی رفتار مشتریان و بهینه‌سازی کمپین‌های بازاریابی با افزایش ۳۵ درصدی نرخ تبدیل</p>
+            <div class="project-tags">
+              <span class="project-tag">Machine Learning</span>
+              <span class="project-tag">تحلیل مشتری</span>
+              <span class="project-tag">Python</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card project-5">
+          <div class="project-image"></div>
+          <div class="project-info">
+            <h3>پلتفرم تحلیل احساسات</h3>
+            <p>ساخت پلتفرم تحلیل احساسات کاربران در شبکه‌های اجتماعی با استفاده از تکنیک‌های NLP برای بهبود استراتژی‌های بازاریابی</p>
+            <div class="project-tags">
+              <span class="project-tag">NLP</span>
+              <span class="project-tag">هوش مصنوعی</span>
+              <span class="project-tag">تحلیل داده</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card project-6">
+          <div class="project-image"></div>
+          <div class="project-info">
+            <h3>سیستم مدیریت دارایی‌ها</h3>
+            <p>توسعه یک سیستم هوشمند برای مدیریت و بهینه‌سازی دارایی‌های مالی با استفاده از الگوریتم‌های پیشرفته بهینه‌سازی</p>
+            <div class="project-tags">
+              <span class="project-tag">مدل‌سازی مالی</span>
+              <span class="project-tag">بهینه‌سازی</span>
+              <span class="project-tag">هوش مصنوعی</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     
@@ -1095,6 +1306,7 @@
           </div>
           <h3>تلگرام</h3>
           <a href="https://t.me/inikotesla" target="_blank">@inikotesla</a>
+          <div class="liquid-indicator"></div>
         </div>
         
         <div class="contact-info">
@@ -1103,6 +1315,7 @@
           </div>
           <h3>ایمیل</h3>
           <a href="mailto:inikotesla@gmail.com">inikotesla@gmail.com</a>
+          <div class="liquid-indicator"></div>
         </div>
         
         <div class="contact-info">
@@ -1111,6 +1324,7 @@
           </div>
           <h3>لینکدین</h3>
           <a href="#" target="_blank">پروفایل حرفه‌ای</a>
+          <div class="liquid-indicator"></div>
         </div>
       </div>
     </section>
@@ -1238,11 +1452,11 @@
         '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
     });
     
-    // Initialize Particles.js
+    // Initialize Particles.js with tech-themed configuration
     particlesJS('particles-js', {
       "particles": {
         "number": {
-          "value": 80,
+          "value": 100,
           "density": {
             "enable": true,
             "value_area": 800
@@ -1252,17 +1466,20 @@
           "value": "#3498db"
         },
         "shape": {
-          "type": "circle",
+          "type": ["circle", "triangle", "edge", "polygon"],
           "stroke": {
             "width": 0,
             "color": "#000000"
+          },
+          "polygon": {
+            "nb_sides": 6
           }
         },
         "opacity": {
           "value": 0.5,
           "random": false,
           "anim": {
-            "enable": false,
+            "enable": true,
             "speed": 1,
             "opacity_min": 0.1,
             "sync": false
@@ -1272,9 +1489,9 @@
           "value": 3,
           "random": true,
           "anim": {
-            "enable": false,
-            "speed": 40,
-            "size_min": 0.1,
+            "enable": true,
+            "speed": 4,
+            "size_min": 0.3,
             "sync": false
           }
         },
@@ -1287,14 +1504,14 @@
         },
         "move": {
           "enable": true,
-          "speed": 2,
+          "speed": 3,
           "direction": "none",
-          "random": false,
+          "random": true,
           "straight": false,
           "out_mode": "out",
           "bounce": false,
           "attract": {
-            "enable": false,
+            "enable": true,
             "rotateX": 600,
             "rotateY": 1200
           }
@@ -1315,18 +1532,41 @@
         },
         "modes": {
           "grab": {
-            "distance": 140,
+            "distance": 180,
             "line_linked": {
               "opacity": 1
             }
           },
+          "bubble": {
+            "distance": 400,
+            "size": 40,
+            "duration": 2,
+            "opacity": 8,
+            "speed": 3
+          },
+          "repulse": {
+            "distance": 200,
+            "duration": 0.4
+          },
           "push": {
             "particles_nb": 4
+          },
+          "remove": {
+            "particles_nb": 2
           }
         }
       },
       "retina_detect": true
     });
+    
+    // Add floating animation to hero section
+    const heroTitle = document.querySelector('.hero h1');
+    setInterval(() => {
+      heroTitle.style.animation = 'none';
+      setTimeout(() => {
+        heroTitle.style.animation = 'float 4s ease-in-out infinite';
+      }, 10);
+    }, 4000);
   </script>
 </body>
 </html>
