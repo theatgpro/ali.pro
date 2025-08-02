@@ -1573,38 +1573,3 @@
   </script>
 </body>
 </html>
-
-// غیرفعال کردن کلیک راست
-document.addEventListener('contextmenu', function(e) {
-  e.preventDefault();
-});
-
-// غیرفعال کردن کلیدهای میانبر (Ctrl+U, Ctrl+Shift+I)
-document.addEventListener('keydown', function(e) {
-  // Ctrl+Shift+I و Ctrl+Shift+J و Ctrl+Shift+C
-  if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) {
-    e.preventDefault();
-  }
-  
-  // Ctrl+U
-  if (e.ctrlKey && e.key === 'u') {
-    e.preventDefault();
-  }
-  
-  // F12
-  if (e.key === 'F12') {
-    e.preventDefault();
-  }
-});
-// Dynamic content generation
-window.onload = () => {
-  const contentMap = {
-    heroTitle: 'علی توکلی',
-    heroDesc: 'تحلیلگر داده و توسعه‌دهنده هوش مصنوعی | متخصص در دیجیتال مارکتینگ و مدل‌سازی مالی',
-    // سایر محتواها...
-  };
-  
-  document.querySelector('.hero h1').textContent = contentMap.heroTitle;
-  document.querySelector('.hero p').textContent = contentMap.heroDesc;
-  // سایر عناصر...
-};
