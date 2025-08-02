@@ -1664,21 +1664,43 @@
       document.getElementById('current-time').textContent = timeString;
     }
     
-    // تابع برای دریافت نرخ واقعی تتر به تومان
+    // تابع برای دریافت نرخ واقعی تتر به تومان با استفاده از منابع متعدد
     async function fetchRealUSDTPrice() {
       try {
-        // استفاده از API معتبر برای دریافت نرخ تتر (تومان)
-        // منبع اول: nobitex (با نرخ تومان)
-        const nobitexResponse = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT');
-        const nobitexData = await nobitexResponse.json();
+        // منبع اول: رمزینکس (API مستقیم با CORS)
+        const ramzinexResponse = await fetch('https://publicapi.ramzinex.com/exchange/api/v1.0/exchange/products/52');
+        const ramzinexData = await ramzinexResponse.json();
+        
+        if (ramzinexData && ramzinexData.data && ramzinexData.data.length > 0) {
+          const buyPrice = parseFloat(ramzinexData.data[0].buy_price);
+          const sellPrice = parseFloat(ramzinexData.data[0].sell_price);
+          const usdtPrice = Math.round((buyPrice + sellPrice) / 2);
+          
+          // تغییرات برای ramzinex در دسترس نیست
+          return {
+            price: usdtPrice,
+            change: null
+          };
+        }
+      } catch (error) {
+        console.error('خطا در دریافت قیمت تتر از رمزینکس:', error);
+      }
+      
+      try {
+        // منبع دوم: نوبیتکس با استفاده از CORS proxy
+        const proxyUrl = 'https://api.allorigins.win/raw?url=';
+        const nobitexUrl = encodeURIComponent('https://api.nobitex.ir/v2/orderbook/USDTIRT');
+        const response = await fetch(proxyUrl + nobitexUrl);
+        const data = await response.json();
         
         // محاسبه میانگین بهترین قیمت خرید و فروش
-        const bestBid = parseFloat(nobitexData.bids[0][0]); // بهترین قیمت خرید
-        const bestAsk = parseFloat(nobitexData.asks[0][0]); // بهترین قیمت فروش
-        const usdtPrice = Math.round((bestBid + bestAsk) / 2); // میانگین قیمت (تومان)
+        const bestBid = parseFloat(data.bids[0][0]); // بهترین قیمت خرید
+        const bestAsk = parseFloat(data.asks[0][0]); // بهترین قیمت فروش
+        const usdtPrice = Math.round((bestBid + bestAsk) / 2); // میانگین قیمت
         
         // دریافت تغییرات 24 ساعته از API
-        const statsResponse = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT/stats');
+        const statsUrl = encodeURIComponent('https://api.nobitex.ir/v2/orderbook/USDTIRT/stats');
+        const statsResponse = await fetch(proxyUrl + statsUrl);
         const statsData = await statsResponse.json();
         const changePercent = statsData.stats.priceChangePercent;
         
@@ -1689,26 +1711,6 @@
         
       } catch (error) {
         console.error('خطا در دریافت قیمت تتر از نوبیتکس:', error);
-        try {
-          // منبع دوم: ramzinex (با نرخ تومان)
-          const ramzinexResponse = await fetch('https://publicapi.ramzinex.com/exchange/api/v1.0/exchange/products/52');
-          const ramzinexData = await ramzinexResponse.json();
-          
-          if (ramzinexData && ramzinexData.data && ramzinexData.data.length > 0) {
-            const buyPrice = parseFloat(ramzinexData.data[0].buy_price);
-            const sellPrice = parseFloat(ramzinexData.data[0].sell_price);
-            const usdtPrice = Math.round((buyPrice + sellPrice) / 2);
-            
-            // تغییرات برای ramzinex در دسترس نیست
-            return {
-              price: usdtPrice,
-              change: null
-            };
-          }
-        } catch (error2) {
-          console.error('خطا در دریافت قیمت تتر از رمزینکس:', error2);
-        }
-        
         return {
           price: null,
           change: null
