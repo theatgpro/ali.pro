@@ -28,6 +28,7 @@
       --gradient: linear-gradient(135deg, var(--primary), var(--accent));
       --bitcoin-gold: #F7931A;
       --ethereum-purple: #8A92B2;
+      --gold-color: #FFD700;
     }
 
     .dark-mode {
@@ -44,6 +45,7 @@
       --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
       --border: 1px solid rgba(255, 255, 255, 0.05);
       --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+      --gold-color: #D4AF37;
     }
     
     * {
@@ -178,6 +180,10 @@
       color: #8A92B2;
     }
     
+    .gold-icon {
+      color: var(--gold-color);
+    }
+    
     .time-icon {
       color: #3498db;
       font-size: 1.6rem;
@@ -208,6 +214,10 @@
     
     .eth-price {
       color: #a6b1e1;
+    }
+    
+    .gold-price {
+      color: var(--gold-color);
     }
     
     .crypto-change {
@@ -370,6 +380,7 @@
       border: none;
       color: var(--primary);
       font-size: 1.5rem;
+      z-index: 1100;
     }
     
     /* Hero Section */
@@ -1152,15 +1163,30 @@
       .crypto-price {
         font-size: 1rem;
       }
+      
+      .skills-container, .contact-container {
+        grid-template-columns: 1fr;
+      }
     }
     
     @media (max-width: 480px) {
+      .hero {
+        padding: 3rem 0 1.5rem;
+      }
+      
       .hero h1 {
         font-size: 2rem;
+        line-height: 1.3;
       }
       
       .hero p {
         font-size: 1rem;
+        padding: 0 10px;
+      }
+      
+      .hero .tagline {
+        font-size: 1rem;
+        padding: 10px 25px;
       }
       
       .section-title h2 {
@@ -1210,6 +1236,60 @@
         font-size: 1.1rem;
         padding: 15px;
       }
+      
+      .skill-category {
+        padding: 1.5rem;
+      }
+      
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 15px;
+      }
+      
+      .skill-item {
+        padding: 15px 10px;
+      }
+      
+      .skill-icon {
+        font-size: 2rem;
+      }
+      
+      .skill-name {
+        font-size: 0.85rem;
+      }
+    }
+    
+    /* Mobile specific adjustments */
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title h2 {
+        font-size: 1.6rem;
+      }
+      
+      .about-content {
+        padding: 1.5rem;
+      }
+      
+      .project-info {
+        padding: 1.2rem;
+      }
+      
+      .project-info h3 {
+        font-size: 1.3rem;
+      }
+      
+      .project-info p {
+        font-size: 0.9rem;
+        min-height: auto;
+      }
+      
+      .project-tag {
+        font-size: 0.8rem;
+        padding: 5px 12px;
+      }
     }
   </style>
 </head>
@@ -1217,7 +1297,7 @@
   <!-- Particles Background -->
   <div id="particles-js"></div>
   
-  <!-- Bitcoin & Time Info Bar -->
+  <!-- Bitcoin, Ethereum, Gold & Time Info Bar -->
   <div class="info-bar">
     <div class="container info-container">
       <div class="crypto-widget">
@@ -1235,6 +1315,15 @@
           <div class="crypto-label">قیمت اتریوم</div>
           <div class="crypto-price eth-price" id="eth-price">در حال دریافت...</div>
           <div class="crypto-change" id="eth-change"></div>
+        </div>
+      </div>
+      
+      <div class="crypto-widget">
+        <i class="fas fa-coins crypto-icon gold-icon"></i>
+        <div class="crypto-info">
+          <div class="crypto-label">قیمت طلا (هر اونس)</div>
+          <div class="crypto-price gold-price" id="gold-price">در حال دریافت...</div>
+          <div class="crypto-change" id="gold-change"></div>
         </div>
       </div>
       
@@ -1691,6 +1780,30 @@
       }
     }
     
+    // تابع برای دریافت قیمت طلا
+    async function fetchGoldPrice() {
+      try {
+        // دریافت قیمت طلا (هر اونس)
+        const goldResponse = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd&include_24hr_change=true');
+        const goldData = await goldResponse.json();
+        
+        // PAX Gold (نماد طلا در CoinGecko)
+        const goldPrice = goldData['pax-gold'].usd;
+        const goldChange = goldData['pax-gold'].usd_24h_change.toFixed(2);
+        
+        document.getElementById('gold-price').textContent = `$${goldPrice.toLocaleString('en-US')}`;
+        
+        const goldChangeElement = document.getElementById('gold-change');
+        goldChangeElement.innerHTML = goldChange > 0 ? 
+          `<span class="positive"><i class="fas fa-arrow-up"></i> ${goldChange}%</span>` : 
+          `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(goldChange)}%</span>`;
+        
+      } catch (error) {
+        console.error('خطا در دریافت قیمت طلا:', error);
+        document.getElementById('gold-price').textContent = 'خطا در دریافت';
+      }
+    }
+    
     // Theme Toggle Functionality
     const themeToggle = document.getElementById('themeToggle');
     const htmlElement = document.documentElement;
@@ -1728,6 +1841,7 @@
           
           // Close mobile menu if open
           navMenu.classList.remove('active');
+          hamburger.innerHTML = '<i class="fas fa-bars"></i>';
         }
       });
     });
@@ -1983,6 +2097,7 @@
     // فراخوانی اولیه توابع
     updateDateTime();
     fetchCryptoPrices();
+    fetchGoldPrice();
     showInspirationalQuote(); // نمایش اولین جمله انگیزشی
     
     // به‌روزرسانی زمان هر ثانیه
@@ -1990,6 +2105,7 @@
     
     // به‌روزرسانی قیمت هر 2 دقیقه
     setInterval(fetchCryptoPrices, 120000);
+    setInterval(fetchGoldPrice, 120000);
     
     // تغییر جملات انگیزشی هر 10 ثانیه
     setInterval(showInspirationalQuote, 10000);
