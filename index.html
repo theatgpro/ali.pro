@@ -1232,7 +1232,7 @@
       <div class="crypto-widget">
         <i class="fas fa-dollar-sign crypto-icon usdt-icon"></i>
         <div class="crypto-info">
-          <div class="crypto-label">نرخ تتر به ریال</div>
+          <div class="crypto-label">نرخ تتر به تومان</div>
           <div class="crypto-price usdt-price" id="usdt-price">در حال دریافت...</div>
           <div class="crypto-change" id="usdt-change"></div>
         </div>
@@ -1664,17 +1664,18 @@
       document.getElementById('current-time').textContent = timeString;
     }
     
-    // تابع برای دریافت نرخ واقعی تتر به ریال
+    // تابع برای دریافت نرخ واقعی تتر به تومان
     async function fetchRealUSDTPrice() {
       try {
-        // استفاده از API معتبر برای دریافت نرخ تتر
-        const response = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT');
-        const data = await response.json();
+        // استفاده از API معتبر برای دریافت نرخ تتر (تومان)
+        // منبع اول: nobitex (با نرخ تومان)
+        const nobitexResponse = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT');
+        const nobitexData = await nobitexResponse.json();
         
         // محاسبه میانگین بهترین قیمت خرید و فروش
-        const bestBid = parseFloat(data.bids[0][0]); // بهترین قیمت خرید
-        const bestAsk = parseFloat(data.asks[0][0]); // بهترین قیمت فروش
-        const usdtPrice = Math.round((bestBid + bestAsk) / 2 * 10); // میانگین قیمت (تبدیل از تومان به ریال)
+        const bestBid = parseFloat(nobitexData.bids[0][0]); // بهترین قیمت خرید
+        const bestAsk = parseFloat(nobitexData.asks[0][0]); // بهترین قیمت فروش
+        const usdtPrice = Math.round((bestBid + bestAsk) / 2); // میانگین قیمت (تومان)
         
         // دریافت تغییرات 24 ساعته از API
         const statsResponse = await fetch('https://api.nobitex.ir/v2/orderbook/USDTIRT/stats');
@@ -1687,7 +1688,27 @@
         };
         
       } catch (error) {
-        console.error('خطا در دریافت قیمت تتر:', error);
+        console.error('خطا در دریافت قیمت تتر از نوبیتکس:', error);
+        try {
+          // منبع دوم: ramzinex (با نرخ تومان)
+          const ramzinexResponse = await fetch('https://publicapi.ramzinex.com/exchange/api/v1.0/exchange/products/52');
+          const ramzinexData = await ramzinexResponse.json();
+          
+          if (ramzinexData && ramzinexData.data && ramzinexData.data.length > 0) {
+            const buyPrice = parseFloat(ramzinexData.data[0].buy_price);
+            const sellPrice = parseFloat(ramzinexData.data[0].sell_price);
+            const usdtPrice = Math.round((buyPrice + sellPrice) / 2);
+            
+            // تغییرات برای ramzinex در دسترس نیست
+            return {
+              price: usdtPrice,
+              change: null
+            };
+          }
+        } catch (error2) {
+          console.error('خطا در دریافت قیمت تتر از رمزینکس:', error2);
+        }
+        
         return {
           price: null,
           change: null
@@ -1700,7 +1721,7 @@
       const usdtData = await fetchRealUSDTPrice();
       
       if (usdtData.price !== null) {
-        document.getElementById('usdt-price').textContent = `${usdtData.price.toLocaleString('fa-IR')} ریال`;
+        document.getElementById('usdt-price').textContent = `${usdtData.price.toLocaleString('fa-IR')} تومان`;
         
         const usdtChangeElement = document.getElementById('usdt-change');
         if (usdtData.change !== null) {
@@ -1745,7 +1766,7 @@
           `<span class="positive"><i class="fas fa-arrow-up"></i> ${ethChange}%</span>` : 
           `<span class="negative"><i class="fas fa-arrow-down"></i> ${Math.abs(ethChange)}%</span>`;
         
-        // دریافت نرخ واقعی تتر به ریال
+        // دریافت نرخ واقعی تتر به تومان
         await updateUSDTPrice();
         
       } catch (error) {
