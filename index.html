@@ -1596,3 +1596,15 @@ document.addEventListener('keydown', function(e) {
     e.preventDefault();
   }
 });
+// Dynamic content generation
+window.onload = () => {
+  const contentMap = {
+    heroTitle: 'علی توکلی',
+    heroDesc: 'تحلیلگر داده و توسعه‌دهنده هوش مصنوعی | متخصص در دیجیتال مارکتینگ و مدل‌سازی مالی',
+    // سایر محتواها...
+  };
+  
+  document.querySelector('.hero h1').textContent = contentMap.heroTitle;
+  document.querySelector('.hero p').textContent = contentMap.heroDesc;
+  // سایر عناصر...
+};
