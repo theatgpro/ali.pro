@@ -537,91 +537,6 @@
       z-index: 1;
     }
     
-    /* Skills Section */
-    .skills-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-    }
-    
-    .skill-category {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow);
-      padding: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: var(--transition);
-      border: var(--border);
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-    
-    .skill-category:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-    
-    .skill-category h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      padding-bottom: 15px;
-      border-bottom: 2px solid rgba(52, 152, 219, 0.1);
-    }
-    
-    .skill-category h3 i {
-      margin-left: 10px;
-      color: var(--secondary);
-    }
-    
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 20px;
-    }
-    
-    .skill-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 20px 15px;
-      border-radius: 8px;
-      background: rgba(52, 152, 219, 0.05);
-      transition: var(--transition);
-      border: var(--border);
-    }
-    
-    .skill-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-      background: rgba(52, 152, 219, 0.1);
-    }
-    
-    .skill-icon {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-      color: var(--primary);
-      transition: var(--transition);
-    }
-    
-    .skill-item:hover .skill-icon {
-      transform: scale(1.2);
-      color: var(--secondary);
-    }
-    
-    .skill-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--dark);
-    }
-    
     /* Projects Section */
     .projects-grid {
       display: grid;
@@ -1071,6 +986,154 @@
       to { transform: rotate(360deg); }
     }
     
+    /* Skills Section - Redesigned */
+    #skills {
+      padding: 0 20px;
+    }
+    
+    .skills-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .tab-btn {
+      background: rgba(52, 152, 219, 0.1);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .tab-btn i {
+      font-size: 1.2rem;
+    }
+    
+    .tab-btn:hover {
+      background: rgba(52, 152, 219, 0.2);
+    }
+    
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 25px 15px;
+      border-radius: 15px;
+      background: rgba(52, 152, 219, 0.05);
+      transition: var(--transition);
+      border: 1px solid rgba(52, 152, 219, 0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .skill-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+      border-color: transparent;
+    }
+    
+    .skill-item:hover::before {
+      opacity: 0.1;
+    }
+    
+    .skill-icon {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      color: var(--primary);
+      background: rgba(52, 152, 219, 0.1);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+    
+    .skill-item:hover .skill-icon {
+      background: var(--primary);
+      color: var(--white);
+      transform: scale(1.1);
+    }
+    
+    .skill-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+    
+    .skill-item:hover .skill-name {
+      color: var(--primary-dark);
+    }
+    
+    .skill-level {
+      height: 4px;
+      width: 80%;
+      background: rgba(52, 152, 219, 0.2);
+      border-radius: 2px;
+      margin-top: 15px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .skill-level-bar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      background: var(--primary);
+      width: 85%;
+      border-radius: 2px;
+    }
+    
     /* Responsive Design */
     @media (max-width: 1200px) {
       .info-container {
@@ -1164,8 +1227,28 @@
         font-size: 1rem;
       }
       
-      .skills-container, .contact-container {
+      .contact-container {
         grid-template-columns: 1fr;
+      }
+      
+      .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 20px;
+      }
+      
+      .skill-item {
+        padding: 20px 12px;
+      }
+      
+      .skill-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+      
+      .tab-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
       }
     }
     
@@ -1237,25 +1320,29 @@
         padding: 15px;
       }
       
-      .skill-category {
-        padding: 1.5rem;
-      }
-      
       .skills-grid {
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
         gap: 15px;
       }
       
       .skill-item {
-        padding: 15px 10px;
+        padding: 18px 10px;
       }
       
       .skill-icon {
-        font-size: 2rem;
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
       }
       
       .skill-name {
-        font-size: 0.85rem;
+        font-size: 0.9rem;
+      }
+      
+      .tab-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
       }
     }
     
@@ -1289,6 +1376,15 @@
       .project-tag {
         font-size: 0.8rem;
         padding: 5px 12px;
+      }
+      
+      .skills-tabs {
+        gap: 8px;
+      }
+      
+      .tab-btn {
+        padding: 6px 14px;
+        font-size: 0.85rem;
       }
     }
   </style>
@@ -1405,175 +1501,249 @@
       <div class="section-title">
         <h2>مهارت‌های تخصصی</h2>
       </div>
-      <div class="skills-container">
-        <!-- Data & AI Skills -->
-        <div class="skill-category">
-          <h3><i class="fas fa-database"></i> تحلیل داده و هوش مصنوعی</h3>
-          <div class="skills-grid">
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-file-excel"></i>
-              </div>
-              <span class="skill-name">اکسل پیشرفته</span>
+      
+      <div class="skills-tabs">
+        <button class="tab-btn active" data-tab="data">
+          <i class="fas fa-database"></i>
+          تحلیل داده و هوش مصنوعی
+        </button>
+        <button class="tab-btn" data-tab="dev">
+          <i class="fas fa-laptop-code"></i>
+          توسعه و برنامه‌نویسی
+        </button>
+        <button class="tab-btn" data-tab="marketing">
+          <i class="fas fa-bullhorn"></i>
+          بازاریابی و کسب‌وکار
+        </button>
+      </div>
+      
+      <div class="tab-content active" id="data-tab">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-file-excel"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-chart-line"></i>
-              </div>
-              <span class="skill-name">تحلیلگر داده</span>
+            <span class="skill-name">اکسل پیشرفته</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 95%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-brain"></i>
-              </div>
-              <span class="skill-name">هوش مصنوعی</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-chart-line"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-calculator"></i>
-              </div>
-              <span class="skill-name">مدل‌سازی مالی</span>
+            <span class="skill-name">تحلیلگر داده</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 90%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-chart-pie"></i>
-              </div>
-              <span class="skill-name">Power BI</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-brain"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-project-diagram"></i>
-              </div>
-              <span class="skill-name">Data Storytelling</span>
+            <span class="skill-name">هوش مصنوعی</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 85%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-table"></i>
-              </div>
-              <span class="skill-name">Pivot Table</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-calculator"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-database"></i>
-              </div>
-              <span class="skill-name">Power Query</span>
+            <span class="skill-name">مدل‌سازی مالی</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 92%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <span class="skill-name">Power BI</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 88%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <span class="skill-name">Data Storytelling</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 87%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-table"></i>
+            </div>
+            <span class="skill-name">Pivot Table</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 96%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <span class="skill-name">Power Query</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 84%"></div>
             </div>
           </div>
         </div>
-        
-        <!-- Development Skills -->
-        <div class="skill-category">
-          <h3><i class="fas fa-laptop-code"></i> توسعه و برنامه‌نویسی</h3>
-          <div class="skills-grid">
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fab fa-html5"></i>
-              </div>
-              <span class="skill-name">HTML</span>
+      </div>
+      
+      <div class="tab-content" id="dev-tab">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fab fa-html5"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fab fa-css3-alt"></i>
-              </div>
-              <span class="skill-name">CSS</span>
+            <span class="skill-name">HTML</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 90%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fab fa-java"></i>
-              </div>
-              <span class="skill-name">Java</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fab fa-css3-alt"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fab fa-python"></i>
-              </div>
-              <span class="skill-name">Python</span>
+            <span class="skill-name">CSS</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 88%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fab fa-github"></i>
-              </div>
-              <span class="skill-name">GitHub</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fab fa-java"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-network-wired"></i>
-              </div>
-              <span class="skill-name">Network</span>
+            <span class="skill-name">Java</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 85%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-robot"></i>
-              </div>
-              <span class="skill-name">Machine Learning</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fab fa-python"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-server"></i>
-              </div>
-              <span class="skill-name">ERP</span>
+            <span class="skill-name">Python</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 92%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fab fa-github"></i>
+            </div>
+            <span class="skill-name">GitHub</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 80%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <span class="skill-name">Network</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 78%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <span class="skill-name">Machine Learning</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 87%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <span class="skill-name">ERP</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 82%"></div>
             </div>
           </div>
         </div>
-        
-        <!-- Marketing Skills -->
-        <div class="skill-category">
-          <h3><i class="fas fa-bullhorn"></i> بازاریابی و کسب‌وکار</h3>
-          <div class="skills-grid">
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-shopping-cart"></i>
-              </div>
-              <span class="skill-name">دیجیتال مارکتینگ</span>
+      </div>
+      
+      <div class="tab-content" id="marketing-tab">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-shopping-cart"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-chart-bar"></i>
-              </div>
-              <span class="skill-name">تحلیل بازار</span>
+            <span class="skill-name">دیجیتال مارکتینگ</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 85%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-users"></i>
-              </div>
-              <span class="skill-name">تحلیل مشتری</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-chart-bar"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-ad"></i>
-              </div>
-              <span class="skill-name">مدیریت کمپین</span>
+            <span class="skill-name">تحلیل بازار</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 88%"></div>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-search-dollar"></i>
-              </div>
-              <span class="skill-name">سئو</span>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-users"></i>
             </div>
-            
-            <div class="skill-item">
-              <div class="skill-icon">
-                <i class="fas fa-hashtag"></i>
-              </div>
-              <span class="skill-name">رسانه‌های اجتماعی</span>
+            <span class="skill-name">تحلیل مشتری</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 90%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-ad"></i>
+            </div>
+            <span class="skill-name">مدیریت کمپین</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 86%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-search-dollar"></i>
+            </div>
+            <span class="skill-name">سئو</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 83%"></div>
+            </div>
+          </div>
+          
+          <div class="skill-item">
+            <div class="skill-icon">
+              <i class="fas fa-hashtag"></i>
+            </div>
+            <span class="skill-name">رسانه‌های اجتماعی</span>
+            <div class="skill-level">
+              <div class="skill-level-bar" style="width: 89%"></div>
             </div>
           </div>
         </div>
@@ -2093,6 +2263,24 @@
         heroTitle.style.animation = 'float 4s ease-in-out infinite';
       }, 10);
     }, 4000);
+    
+    // Tab switching functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        
+        // Remove active class from all buttons and contents
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to current button and content
+        btn.classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
     
     // فراخوانی اولیه توابع
     updateDateTime();
